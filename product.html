@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Product — Võ Minh Khánh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── FEATURED PROJECT (VinFast) ── */
+    .featured-banner {
+      background: linear-gradient(135deg, #0f0f1a 0%, #0a1628 50%, #001233 100%);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .featured-banner::before {
+      content: '⭐ DỰ ÁN NỔI BẬT';
+      position: absolute;
+      top: 1rem; left: 1rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      background: var(--gold);
+      color: #000;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      min-height: 440px;
+    }
+    .featured-gallery {
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+    .featured-gallery .main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .featured-gallery:hover .main-img { transform: scale(1.03); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 55%, #0a1628 100%),
+                  linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .gallery-thumbs {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      z-index: 3;
+    }
+    .gallery-thumb {
+      width: 60px;
+      height: 44px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .gallery-thumb.active { border-color: var(--accent); }
+    .gallery-thumb:hover  { border-color: var(--accent2); }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+    .featured-info {
+      padding: 3.5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .vinfast-logo-text {
+      font-family: var(--font-head);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.01em;
+    }
+    .vinfast-logo-text span { color: #3b9eff; }
+    .featured-tagline {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+      font-style: italic;
+    }
+    .featured-desc {
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+    }
+    .featured-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 1.6rem;
+    }
+    .feature-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      color: var(--text);
+    }
+    .feature-chip::before {
+      content: '✓';
+      color: #3b9eff;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .featured-tech {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .featured-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .projects-label {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .projects-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    @media (max-width: 860px) {
+      .featured-inner { grid-template-columns: 1fr; }
+      .featured-gallery { height: 240px; }
+      .featured-info { padding: 1.5rem; }
+      .featured-features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<header>
+  <a class="logo" href="index.html">
+    <div class="logo-dot"></div>
+    Võ <span>Minh Khánh</span>
+  </a>
+  <nav>
+    <a href="index.html">About Us</a>
+    <a href="cv.html">CV</a>
+    <a href="product.html" class="active">My Product</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">About Us</a>
+  <a href="cv.html">CV</a>
+  <a href="product.html" class="active">My Product</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="social-sidebar">
+  <a class="social-link" href="https://github.com/vominhkhanh1" target="_blank" title="GitHub">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+  </a>
+  <a class="social-link" href="mailto:vominhkhanh11710@gmail.com" title="Email">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+  </a>
+</div>
+
+<!-- ══ MAIN ══ -->
+<main>
+  <div class="product-wrap">
+
+    <div class="page-header">
+      <h2 class="page-title">My Product</h2>
+      <p class="page-sub">// Các dự án tôi đã xây dựng với code + AI</p>
+    </div>
+
+    <!-- ════ FEATURED: WEB BÁN XE ĐIỆN VINFAST ════ -->
+    <div class="featured-banner">
+      <div class="featured-inner">
+
+        <!-- Gallery ảnh chụp màn hình VinFast -->
+        <div class="featured-gallery">
+          <img
+            class="main-img"
+            id="car-main-img"
+            src="images/vinfast-home.png"
+            alt="Web bán xe điện VinFast - Trang chủ"
+          />
+          <div class="gallery-overlay"></div>
+
+          <!-- Thumbnails -->
+          <div class="gallery-thumbs">
+            <div class="gallery-thumb active" onclick="switchImg(this,'images/vinfast-home.png')">
+              <img src="images/vinfast-home.png" alt="Trang chủ" />
+            </div>
+            <div class="gallery-thumb" onclick="switchImg(this,'images/vinfast-about.png')">
+              <img src="images/vinfast-about.png" alt="Về chúng tôi" />
+            </div>
+            <div class="gallery-thumb" onclick="switchImg(this,'images/vinfast-cars.png')">
+              <img src="images/vinfast-cars.png" alt="Dòng xe" />
+            </div>
+            <div class="gallery-thumb" onclick="switchImg(this,'images/vinfast-policy.png')">
+              <img src="images/vinfast-policy.png" alt="Điều khoản" />
+            </div>
+            <div class="gallery-thumb" onclick="switchImg(this,'images/vinfast-register.png')">
+              <img src="images/vinfast-register.png" alt="Đăng ký" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Thông tin dự án -->
+        <div class="featured-info">
+          <div class="vinfast-logo-text">Vin<span>Fast</span></div>
+          <div class="featured-tagline">"Web Bán Xe Điện — Tinh Thần Việt Nam"</div>
+
+          <p class="featured-desc">
+            Website bán xe điện VinFast được xây dựng bằng HTML, CSS và JavaScript thuần.
+            Gồm đầy đủ các trang: trang chủ banner động, danh sách xe lọc theo phân khúc,
+            trang giới thiệu công ty, điều khoản &amp; chính sách, và form đăng ký tài khoản.
+            Thiết kế sát với giao diện thực tế của VinFast.
+          </p>
+
+          <div class="featured-features">
+            <div class="feature-chip">Trang chủ + Banner</div>
+            <div class="feature-chip">Danh sách xe lọc động</div>
+            <div class="feature-chip">Trang Về chúng tôi</div>
+            <div class="feature-chip">Điều khoản & Chính sách</div>
+            <div class="feature-chip">Form đăng ký tài khoản</div>
+            <div class="feature-chip">Responsive mobile</div>
+          </div>
+
+          <div class="featured-tech">
+            <span class="product-tag tag-html">HTML5</span>
+            <span class="product-tag tag-css">CSS3</span>
+            <span class="product-tag tag-js">JavaScript</span>
+          </div>
+
+          <div class="featured-links">
+            <a class="btn btn-primary" href="#" target="_blank">🔗 Live Demo</a>
+            <a class="btn btn-outline" href="https://github.com/Minh213Psm/Duanmau_WebBanXeDien" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end featured -->
+
+    <!-- ════ OTHER PROJECTS ════ -->
+    <div class="projects-label">Các dự án khác</div>
+
+    <div class="product-grid">
+
+      <!-- Project: Portfolio Website -->
+      <div class="product-card">
+        <div class="product-thumb" style="background:linear-gradient(135deg,#1e1b4b,#312e81);">
+          <span class="thumb-emoji">🌐</span>
+          <div class="product-overlay">
+            <span class="product-status status-live">LIVE</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-tags">
+            <span class="product-tag tag-html">HTML</span>
+            <span class="product-tag tag-css">CSS</span>
+            <span class="product-tag tag-js">JS</span>
+          </div>
+          <div class="product-name">Portfolio Website</div>
+          <div class="product-desc">
+            Trang portfolio cá nhân dark-theme, responsive, multi-page với navbar,
+            social links và form liên hệ. Chính là trang bạn đang xem!
+          </div>
+          <div class="product-links" style="margin-top:.8rem">
+            <a class="product-link link-demo" href="#" target="_blank">🔗 Live</a>
+            <a class="product-link link-code" href="https://github.com/vominhkhanh1" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project: C# Quản lý Kho -->
+      <div class="product-card">
+        <div class="product-thumb" style="background:linear-gradient(135deg,#1a1a2e,#4a1942);">
+          <span class="thumb-emoji">📋</span>
+          <div class="product-overlay">
+            <span class="product-status status-live">HOÀN THÀNH</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-tags">
+            <span class="product-tag tag-cs">C#</span>
+            <span class="product-tag" style="background:rgba(99,102,241,.15);color:#818cf8">.NET</span>
+          </div>
+          <div class="product-name">Quản lý Kho hàng</div>
+          <div class="product-desc">
+            Ứng dụng desktop C# WinForms quản lý nhập/xuất kho, báo cáo thống kê,
+            in phiếu và phân quyền người dùng. Kết nối SQL Server.
+          </div>
+          <div class="product-links" style="margin-top:.8rem">
+            <a class="product-link link-code" href="https://github.com/vominhkhanh1" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add more -->
+      <div class="add-project-card" onclick="alert('💡 Thêm một card product-card mới vào product.html để hiển thị dự án tiếp theo!')">
+        <div class="plus">＋</div>
+        <p>Thêm dự án mới</p>
+        <p style="font-size:.72rem;color:var(--accent)">Click để xem hướng dẫn</p>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-copy">
+    © 2025 <span>Võ Minh Khánh</span>. Built with ❤️ &amp; AI.
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/vominhkhanh1" target="_blank">GH</a>
+    <a href="mailto:vominhkhanh11710@gmail.com">✉</a>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  function switchImg(thumb, src) {
+    document.getElementById('car-main-img').src = src;
+    document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  }
+</script>
+</body>
+</html>
